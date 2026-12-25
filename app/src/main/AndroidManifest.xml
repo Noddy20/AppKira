@@ -26,12 +26,25 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <activity
             android:name=".presentation.features.intro.IntroActivity"
             android:exported="false"
             android:theme="@style/Theme.AppKira"/>
+
+        <activity
+            android:name=".presentation.features.stop.StopAppsActivity"
+            android:configChanges="colorMode|density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AppKira.Transparent" />
 
         <service
             android:name=".presentation.service.AppStopService"

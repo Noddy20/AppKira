@@ -18,10 +18,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,9 +28,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.graphics.drawable.toBitmap
 import com.nnk.appkira.R
-import com.nnk.appkira.core.ext.empty
 import com.nnk.appkira.domain.model.AppForceStopMode
 import com.nnk.appkira.domain.model.AppInformationModel
+import com.nnk.appkira.domain.model.AppStopStatus
 import com.nnk.appkira.presentation.designsystem.dimen.AppDimen
 import com.nnk.appkira.presentation.designsystem.widgets.AppStopModeButton
 
@@ -42,7 +39,16 @@ fun AppInfoItem(
     appInfo: AppInformationModel,
     onClick: (appInfo: AppInformationModel) -> Unit,
     onLongClick: (appInfo: AppInformationModel) -> Unit,
+    onStopModeChange: (appInfo: AppInformationModel, stopMode: AppForceStopMode) -> Unit,
 ) {
+    val statusRes =
+        when (appInfo.stopStatus) {
+            AppStopStatus.PENDING_STOP -> R.string.status_pending_stop
+            AppStopStatus.USED_RECENTLY -> R.string.status_used_recently
+            AppStopStatus.KEEP_RUNNING -> R.string.status_running
+            AppStopStatus.STOPPED -> R.string.status_stopped
+        }
+
     Column {
         Row(
             modifier =
@@ -71,7 +77,7 @@ fun AppInfoItem(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = if (appInfo.isInActive) stringResource(R.string.inactive) else String.empty(),
+                    text = stringResource(statusRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
@@ -82,6 +88,7 @@ fun AppInfoItem(
             Spacer(modifier = Modifier.width(AppDimen.Dimen4X))
 
             AppStopModeButtons(appInfo.stopMode) {
+                onStopModeChange(appInfo, it)
             }
         }
         HorizontalDivider(
@@ -96,7 +103,7 @@ private fun AppInfoIcon(
     icon: Drawable?,
     appName: String,
 ) {
-    val bitmap = icon?.toBitmap()?.asImageBitmap()
+    val bitmap = remember(icon) { icon?.toBitmap()?.asImageBitmap() }
 
     val contentDescription = stringResource(R.string.content_desc_app_info_icon, appName)
     val modifier =
@@ -125,31 +132,16 @@ private fun AppStopModeButtons(
     selectedStopMode: AppForceStopMode,
     onModeChange: (AppForceStopMode) -> Unit,
 ) {
-    var stopMode by remember { mutableStateOf(selectedStopMode) }
     Row(
         modifier = Modifier,
         horizontalArrangement = Arrangement.spacedBy(AppDimen.Dimen2X),
     ) {
-        AppStopModeButton(
-            mode = AppForceStopMode.Always,
-            isSelected = stopMode == AppForceStopMode.Always,
-        ) {
-            stopMode = it
-            onModeChange(it)
-        }
-        AppStopModeButton(
-            mode = AppForceStopMode.WhenInActive,
-            isSelected = stopMode == AppForceStopMode.WhenInActive,
-        ) {
-            stopMode = it
-            onModeChange(it)
-        }
-        AppStopModeButton(
-            mode = AppForceStopMode.Never,
-            isSelected = stopMode == AppForceStopMode.Never,
-        ) {
-            stopMode = it
-            onModeChange(it)
+        listOf(AppForceStopMode.Always, AppForceStopMode.WhenInActive, AppForceStopMode.Never).forEach { mode ->
+            AppStopModeButton(
+                mode = mode,
+                isSelected = selectedStopMode == mode,
+                onClick = onModeChange,
+            )
         }
     }
 }

@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.lifecycleScope
 import com.nnk.appkira.core.storage.AppPreferences
 import com.nnk.appkira.core.system.PermissionManager
 import com.nnk.appkira.presentation.designsystem.dimen.AppDimen
@@ -26,7 +25,6 @@ import com.nnk.appkira.presentation.features.home.screens.HomeContainerScreen
 import com.nnk.appkira.presentation.features.intro.IntroActivity
 import com.nnk.appkira.presentation.features.intro.screens.permission.PermissionScreen
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -44,11 +42,14 @@ class HomeActivity : ComponentActivity() {
         setContent {
             AppKiraTheme {
                 val lifecycleOwner = LocalLifecycleOwner.current
-                var isAppIntroShown by remember { mutableStateOf(true) }
+                var isAppIntroShown by remember { mutableStateOf(false) }
 
-                LaunchedEffect(null) {
-                    lifecycleOwner.lifecycleScope.launch {
-                        isAppIntroShown = appPreferences.getAppIntroShownStatus()
+                LaunchedEffect(Unit) {
+                    if (appPreferences.getAppIntroShownStatus()) {
+                        isAppIntroShown = true
+                    } else {
+                        startActivity(IntroActivity.getIntent(this@HomeActivity))
+                        finish()
                     }
                 }
 
@@ -62,10 +63,7 @@ class HomeActivity : ComponentActivity() {
                 }
 
                 when {
-                    isAppIntroShown.not() -> {
-                        startActivity(IntroActivity.getIntent(this))
-                        finish()
-                    }
+                    isAppIntroShown.not() -> Unit // Not known yet, or about to open the intro
                     isUsagePermissionGranted.not() -> {
                         Box(modifier = Modifier.padding(vertical = AppDimen.Dimen10X)) {
                             PermissionScreen(permissionManager)

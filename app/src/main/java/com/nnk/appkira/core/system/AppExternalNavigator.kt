@@ -8,15 +8,16 @@ import androidx.core.net.toUri
 import com.nnk.appkira.core.logger.Logger
 
 object AppExternalNavigator {
+    fun getAppSettingsIntent(packageName: String): Intent =
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", packageName, null)
+        }
+
     fun launchAppSettingsScreen(
         context: Context,
         packageName: String,
     ) {
-        val intent =
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                data = Uri.fromParts("package", packageName, null)
-            }
-        context.startActivity(intent)
+        context.startActivity(getAppSettingsIntent(packageName))
     }
 
     fun launchAppKiraGitRepoIssues(context: Context) {
