@@ -6,8 +6,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.lifecycleScope
 import com.nnk.appkira.R
-import com.nnk.appkira.core.coroutines.DispatchersProvider
 import com.nnk.appkira.core.ext.toast
 import com.nnk.appkira.core.storage.AppPreferences
 import com.nnk.appkira.core.system.PermissionManager
@@ -15,7 +15,6 @@ import com.nnk.appkira.presentation.designsystem.theme.AppKiraTheme
 import com.nnk.appkira.presentation.features.home.HomeActivity
 import com.nnk.appkira.presentation.features.intro.screens.IntroContainerScreen
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -27,9 +26,6 @@ class IntroActivity : ComponentActivity() {
     @Inject
     lateinit var appPreferences: AppPreferences
 
-    @Inject
-    lateinit var dispatchersProvider: DispatchersProvider
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -37,9 +33,7 @@ class IntroActivity : ComponentActivity() {
             AppKiraTheme {
                 IntroContainerScreen(permissionManager) {
                     if (permissionManager.isUsageStatePermissionGranted()) {
-                        saveIntroShownStatus()
-                        startActivity(HomeActivity.getIntent(this))
-                        finish()
+                        finishIntro()
                     } else {
                         toast(getString(R.string.grant_required_permissions))
                     }
@@ -48,9 +42,12 @@ class IntroActivity : ComponentActivity() {
         }
     }
 
-    private fun saveIntroShownStatus() {
-        MainScope().launch(dispatchersProvider.io) {
+    private fun finishIntro() {
+        lifecycleScope.launch {
+            // Home opens the intro again if this is not saved yet
             appPreferences.setAppIntroShownStatus()
+            startActivity(HomeActivity.getIntent(this@IntroActivity))
+            finish()
         }
     }
 

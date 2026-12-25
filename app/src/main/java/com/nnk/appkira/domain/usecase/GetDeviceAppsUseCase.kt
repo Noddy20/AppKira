@@ -2,7 +2,6 @@ package com.nnk.appkira.domain.usecase
 
 import com.nnk.appkira.core.logger.Logger
 import com.nnk.appkira.data.features.home.AppInformationProvider
-import com.nnk.appkira.domain.model.AppForceStopMode
 import com.nnk.appkira.domain.model.AppInformationModel
 
 interface GetDeviceAppsUseCase {
@@ -20,33 +19,19 @@ private class GetDeviceAppsUseCaseImpl(
     private val appInformationProvider: AppInformationProvider,
 ) : GetDeviceAppsUseCase {
     override suspend fun invoke(): Result<List<AppInformationModel>> =
-        try {
-            val apps = appInformationProvider.getInstalledApps().getOrThrow()
-            val usageStats = appInformationProvider.getRecentAggregatedUsageStats()
+        appInformationProvider.getAppsStopInfo().map { apps ->
             Logger.d("Fetched ${apps.size} installed apps")
-            val appList =
-                apps.map { packageInfo ->
-                    val usageStat = usageStats[packageInfo.packageName]
-                    val appInfo = appInformationProvider.getAppInfo(packageInfo.packageName)
-                    val appLabel = appInfo?.let { appInformationProvider.getAppLabel(it) }
-                    val appIcon = appInfo?.let { appInformationProvider.getAppIcon(it) }
-                    val isAppRunning = appInfo?.let { appInformationProvider.isAppRunning(it) } ?: false
-                    val isAppUsedRecently = usageStat?.let { appInformationProvider.isAppUsedRecently(it) } ?: false
-                    val isAppInActive = appInformationProvider.isAppInActive(packageInfo.packageName)
-                    val appStopMode = appInformationProvider.getAppForceStopMode(packageInfo.packageName)
-                    AppInformationModel(
-                        packageName = packageInfo.packageName,
-                        name = appLabel ?: packageInfo.packageName,
-                        icon = appIcon,
-                        isRunning = isAppRunning,
-                        isUsedRecently = isAppUsedRecently,
-                        isInActive = isAppInActive,
-                        stopMode = AppForceStopMode.getModeByName(appStopMode),
-                    )
-                }
-            Result.success(appList)
-        } catch (e: Exception) {
-            Logger.e("Error fetching installed apps", e)
-            Result.failure(e)
+            apps.map { app ->
+                AppInformationModel(
+                    packageName = app.packageName,
+                    name = appInformationProvider.getAppLabel(app.packageName) ?: app.packageName,
+                    icon = appInformationProvider.getAppIcon(app.packageName),
+                    isRunning = app.isRunning,
+                    isUsedRecently = app.isUsedRecently,
+                    lastTimeUsed = app.lastTimeUsed,
+                    isSystemApp = app.isSystemApp,
+                    stopMode = app.stopMode,
+                )
+            }
         }
 }

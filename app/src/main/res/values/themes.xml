@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.AppKira" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.AppKira.Transparent">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

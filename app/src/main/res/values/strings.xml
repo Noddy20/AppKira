@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name">AppKira</string>
-    <string name="empty_string"/>
-    <string name="inactive">Inactive</string>
     <string name="running_apps">Running Apps : %d</string>
     <string name="all_apps">All Apps : %d</string>
     <string name="error_generic_message">Something went wrong! Please try again or report the error.</string>
@@ -30,10 +28,7 @@
     <string name="apps_list">Apps list</string>
     <string name="apps_list_subtitle">Select Apps to show in the list</string>
     <string name="inactive_stop_interval">Inactive stop interval</string>
-    <string name="inactive_stop_interval_subtitle">Stop apps when inactive for %d %s</string>
-    <string name="days">days</string>
-    <string name="hours">hours</string>
-    <string name="minutes">minutes</string>
+    <string name="inactive_stop_interval_subtitle">Stop apps when inactive for %s</string>
     <string name="launch_intro_screen">Launch Intro screen</string>
     <string name="report_issue">Report issue</string>
     <string name="report_issue_subtitle">Report issue or request a feature</string>
@@ -52,6 +47,64 @@
 \nAppKira relies on the Android Accessibility Service to perform the necessary actions for automated force stopping:
 \n• It simulates taps on the "FORCE STOP," "OK," and "Back" buttons within the app settings.
 \n• The Accessibility Service is also used on newer Android versions to lock the screen immediately after the apps have been frozen.</string>
+
+    <!-- Home -->
+    <string name="pending_apps">Pending stop : %d</string>
+    <string name="search_results">Found : %d</string>
+    <string name="search_apps">Search apps</string>
+    <string name="clear_search">Clear search</string>
+    <string name="sort_apps">Sort apps</string>
+    <string name="sort_by_name">Name</string>
+    <string name="sort_by_status">Stop status</string>
+    <string name="sort_by_last_used">Least recently used</string>
+    <string name="sort_by_type">User apps first</string>
+    <string name="selected">Selected</string>
+    <string name="status_pending_stop">Pending stop</string>
+    <string name="status_used_recently">Used recently</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="already_stopped">%s is already stopped</string>
+    <plurals name="stop_apps_button">
+        <item quantity="one">Stop %d app</item>
+        <item quantity="other">Stop %d apps</item>
+    </plurals>
+
+    <!-- Stopping -->
+    <string name="nothing_to_stop">No apps to stop</string>
+    <string name="stop_cancel_hint">Stopping apps. Go to the home screen or turn off the screen to cancel.</string>
+    <plurals name="stopped_apps">
+        <item quantity="one">Stopped %1$d of %2$d app</item>
+        <item quantity="other">Stopped %1$d of %2$d apps</item>
+    </plurals>
+    <string name="auto_stop_dialog_title">Stop apps automatically?</string>
+    <string name="auto_stop_dialog_message">AppKira can press the buttons for you if you turn on its accessibility service.\n\nOtherwise, AppKira opens the info screen of each app: press \"Force stop\", then \"OK\", then go back to continue with the next app.</string>
+    <string name="auto_stop_dialog_enable">Turn on</string>
+    <string name="auto_stop_dialog_manual">Stop manually</string>
+    <string name="shortcut_stop_apps">Stop apps</string>
+    <string name="shortcut_stop_apps_long">Stop pending apps</string>
+
+    <!-- Automatic stop -->
+    <string name="permission_auto_stop">Automatic stop (optional)</string>
+    <string name="auto_stop">Automatic stop</string>
+    <string name="auto_stop_subtitle">Let AppKira press the \"Force stop\" buttons for you</string>
+    <string name="auto_stop_info">AppKira uses the Android Accessibility Service to press \"Force stop\" and \"OK\" in the system settings, and to lock the screen if you let it stop apps when the screen turns off.\n\nIt only reads the screen of the system settings while it is stopping an app. Nothing is stored or sent anywhere.\n\nOn the next screen, choose AppKira and turn it on. If Android calls it a restricted setting, open the app info of AppKira, choose \"Allow restricted settings\" from the menu and try again.</string>
+    <string name="continue_button">Continue</string>
+
+    <!-- Settings -->
+    <string name="default_stop_mode">Default stop mode</string>
+    <string name="default_stop_mode_subtitle">%s, for user apps without a mode of their own</string>
+    <string name="stop_on_screen_off">Stop when screen turns off</string>
+    <string name="stop_on_screen_off_subtitle">Needs automatic stop. Turn off \"Power button instantly locks\" in the system settings for this to work</string>
+    <string name="add_shortcut">Add shortcut</string>
+    <string name="add_shortcut_subtitle">Stop pending apps from the home screen</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
 
     <!-- Content Descriptions -->
     <string name="content_desc_app_info_icon">%s app icon</string>

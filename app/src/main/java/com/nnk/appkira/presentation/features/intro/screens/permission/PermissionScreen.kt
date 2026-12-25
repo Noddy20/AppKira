@@ -30,6 +30,7 @@ import com.nnk.appkira.core.system.PermissionManager
 import com.nnk.appkira.presentation.designsystem.dimen.AppDimen
 import com.nnk.appkira.presentation.designsystem.dimen.FontSize
 import com.nnk.appkira.presentation.designsystem.theme.AppKiraTheme
+import com.nnk.appkira.presentation.designsystem.widgets.AutoStopInfoDialog
 
 @Composable
 fun PermissionScreen(permissionManager: PermissionManager) {
@@ -38,10 +39,24 @@ fun PermissionScreen(permissionManager: PermissionManager) {
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
     var isUsagePermissionGranted by remember { mutableStateOf(permissionManager.isUsageStatePermissionGranted()) }
 
+    var isAutoStopEnabled by remember { mutableStateOf(permissionManager.isAutoStopServiceEnabled()) }
+    var isAutoStopDialogShown by remember { mutableStateOf(false) }
+
     LaunchedEffect(lifecycleState) {
         if (lifecycleState == Lifecycle.State.RESUMED) {
             isUsagePermissionGranted = permissionManager.isUsageStatePermissionGranted()
+            isAutoStopEnabled = permissionManager.isAutoStopServiceEnabled()
         }
+    }
+
+    if (isAutoStopDialogShown) {
+        AutoStopInfoDialog(
+            onCancel = { isAutoStopDialogShown = false },
+            onContinue = {
+                isAutoStopDialogShown = false
+                permissionManager.launchAccessibilitySettings()
+            },
+        )
     }
 
     Column(
@@ -74,11 +89,21 @@ fun PermissionScreen(permissionManager: PermissionManager) {
         PermissionButton(
             text = stringResource(R.string.permission_usage_access),
             isChecked = isUsagePermissionGranted,
-        ) { isChecked ->
+        ) {
             if (isUsagePermissionGranted) {
                 context.toast(context.getString(R.string.permission_already_granted))
             } else {
                 permissionManager.launchUsageAccessSettings()
+            }
+        }
+        PermissionButton(
+            text = stringResource(R.string.permission_auto_stop),
+            isChecked = isAutoStopEnabled,
+        ) {
+            if (isAutoStopEnabled) {
+                context.toast(context.getString(R.string.permission_already_granted))
+            } else {
+                isAutoStopDialogShown = true
             }
         }
     }
