@@ -47,3 +47,14 @@ git tag v1.0 && git push origin v1.0
 
 The [release workflow](.github/workflows/release.yml) builds the signed APK and creates the GitHub release. The signing
 secrets it needs are listed at the top of that file.
+
+## License
+
+Copyright (C) 2021-2026 Naresh Nath
+
+AppKira is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as
+published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See
+[LICENSE](LICENSE).
+
+The idea and parts of the explanatory texts come from [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) by Hocuri,
+licensed under GPL-3.0-or-later.
