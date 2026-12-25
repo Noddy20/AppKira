@@ -41,9 +41,18 @@ sealed class AppForceStopMode(
 
         fun getModeByName(name: String): AppForceStopMode =
             when (name) {
-                FORCE_STOP_MODE_NEVER -> Never
-                FORCE_STOP_MODE_ALWAYS -> Always
-                FORCE_STOP_MODE_WHEN_INACTIVE -> WhenInActive
+                FORCE_STOP_MODE_NEVER -> {
+                    Never
+                }
+
+                FORCE_STOP_MODE_ALWAYS -> {
+                    Always
+                }
+
+                FORCE_STOP_MODE_WHEN_INACTIVE -> {
+                    WhenInActive
+                }
+
                 else -> {
                     Logger.e("Unknown ForceStopMode name: $name, defaulting to Never")
                     Never

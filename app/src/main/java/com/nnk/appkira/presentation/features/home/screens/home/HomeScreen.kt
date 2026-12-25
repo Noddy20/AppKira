@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -81,11 +82,13 @@ fun HomeScreen() {
         is HomeScreenUiState.Loading -> {
             LoadingUi()
         }
+
         is HomeScreenUiState.Error -> {
             ErrorUi(uiState.error) {
                 viewModel.loadApps()
             }
         }
+
         is HomeScreenUiState.Success -> {
             Box(modifier = Modifier.fillMaxSize()) {
                 Column {
@@ -235,6 +238,7 @@ private fun ErrorUi(
     onRetry: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
@@ -270,7 +274,7 @@ private fun ErrorUi(
                         .padding(top = AppDimen.Dimen4X),
                 onClick = {
                     context.copyContentToClipboard(
-                        label = context.getString(R.string.error_log_copied),
+                        label = resources.getString(R.string.error_log_copied),
                         content = error?.stackTraceToString() ?: "No error available",
                     )
                     AppExternalNavigator.launchAppKiraGitRepoIssues(context)
@@ -338,13 +342,14 @@ private fun LazyListScope.appSection(
     // An app can be in several sections, so the package name alone is not unique
     items(items = apps, key = { "$key:${it.packageName}" }) { item ->
         val context = LocalContext.current
+        val resources = LocalResources.current
         AppInfoItem(
             appInfo = item,
             onClick = { appInfo ->
                 if (appInfo.isRunning) {
                     context.startActivity(StopAppsActivity.getIntent(context, listOf(appInfo.packageName)))
                 } else {
-                    context.toast(context.getString(R.string.already_stopped, appInfo.name))
+                    context.toast(resources.getString(R.string.already_stopped, appInfo.name))
                 }
             },
             onLongClick = { appInfo ->

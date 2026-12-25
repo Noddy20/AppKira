@@ -63,12 +63,16 @@ class HomeActivity : ComponentActivity() {
                 }
 
                 when {
-                    isAppIntroShown.not() -> Unit // Not known yet, or about to open the intro
+                    isAppIntroShown.not() -> {
+                        // Not known yet, or about to open the intro
+                    }
+
                     isUsagePermissionGranted.not() -> {
                         Box(modifier = Modifier.padding(vertical = AppDimen.Dimen10X)) {
                             PermissionScreen(permissionManager)
                         }
                     }
+
                     else -> {
                         HomeContainerScreen()
                     }

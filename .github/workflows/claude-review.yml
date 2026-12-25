@@ -48,7 +48,7 @@ jobs:
             other apps. Focus on bugs, on anything that could stop an app the user
             did not choose to stop (missing usage data must never count as
             inactive), on what the accessibility service reads or presses, on
-            behaviour across Android versions (minSdk 23), and on missing unit
+            behaviour across Android versions (minSdk 24), and on missing unit
             tests: name the cases that should be tested.
             Skip formatting and anything ktlint or Android Lint already check.
             Post each finding as an inline comment on the changed line, then one

@@ -23,6 +23,7 @@ AppKira uses the first of these that is available:
 
 ## Good to know
 
+- Needs Android 7 or newer.
 - Usage access is required to know which apps are inactive. Without it, no app counts as inactive.
 - When AppKira is not installed from an app store, Android 13+ may block its accessibility service as a restricted
   setting. Open the app info of AppKira and choose "Allow restricted settings" from the menu.
