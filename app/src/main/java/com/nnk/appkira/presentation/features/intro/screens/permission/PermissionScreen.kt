@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.Lifecycle
@@ -35,6 +36,7 @@ import com.nnk.appkira.presentation.designsystem.widgets.AutoStopInfoDialog
 @Composable
 fun PermissionScreen(permissionManager: PermissionManager) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
     var isUsagePermissionGranted by remember { mutableStateOf(permissionManager.isUsageStatePermissionGranted()) }
@@ -91,7 +93,7 @@ fun PermissionScreen(permissionManager: PermissionManager) {
             isChecked = isUsagePermissionGranted,
         ) {
             if (isUsagePermissionGranted) {
-                context.toast(context.getString(R.string.permission_already_granted))
+                context.toast(resources.getString(R.string.permission_already_granted))
             } else {
                 permissionManager.launchUsageAccessSettings()
             }
@@ -101,7 +103,7 @@ fun PermissionScreen(permissionManager: PermissionManager) {
             isChecked = isAutoStopEnabled,
         ) {
             if (isAutoStopEnabled) {
-                context.toast(context.getString(R.string.permission_already_granted))
+                context.toast(resources.getString(R.string.permission_already_granted))
             } else {
                 isAutoStopDialogShown = true
             }

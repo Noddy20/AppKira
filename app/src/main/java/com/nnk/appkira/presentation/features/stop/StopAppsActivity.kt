@@ -155,13 +155,21 @@ class StopAppsActivity : ComponentActivity() {
             }
         val service = AppStopService.instance
         when {
-            isStoppedWithRoot -> showResult(packageNames.size, packageNames.size)
-            service != null ->
+            isStoppedWithRoot -> {
+                showResult(packageNames.size, packageNames.size)
+            }
+
+            service != null -> {
                 if (stopAutomatically(service, packageNames).not()) {
                     close()
                     return
                 }
-            appPreferences.getManualStopPref() -> stopManually(packageNames)
+            }
+
+            appPreferences.getManualStopPref() -> {
+                stopManually(packageNames)
+            }
+
             else -> {
                 isDialogShown = true
                 return

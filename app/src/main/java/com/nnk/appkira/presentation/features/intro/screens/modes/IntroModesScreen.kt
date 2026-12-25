@@ -141,21 +141,26 @@ private fun ModesInfoCard(modifier: Modifier) {
 
         val (modeTitleRes, modeDescriptionRes) =
             when (selectedMode) {
-                AppForceStopMode.Always ->
+                AppForceStopMode.Always -> {
                     Pair(
                         R.string.stop_mode_always,
                         R.string.stop_mode_always_description,
                     )
-                AppForceStopMode.WhenInActive ->
+                }
+
+                AppForceStopMode.WhenInActive -> {
                     Pair(
                         R.string.stop_mode_when_inactive,
                         R.string.stop_mode_when_inactive_description,
                     )
-                AppForceStopMode.Never ->
+                }
+
+                AppForceStopMode.Never -> {
                     Pair(
                         R.string.stop_mode_never,
                         R.string.stop_mode_never_description,
                     )
+                }
             }
 
         val modeDescription =
